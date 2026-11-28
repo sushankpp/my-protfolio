@@ -1,6 +1,10 @@
 import About from "@/components/about";
 import { Hero } from "@/components/hero";
 import { Projects } from "@/components/projects";
+import Research from "@/components/research";
+import { Journey } from "@/components/journey";
+import { Blogs } from "@/components/blogs";
+import { Contact } from "@/components/contact";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -26,7 +30,11 @@ export default function Home() {
     <div>
       <Hero />
       <About />
+      <Journey />
       <Projects />
+      <Research />
+      <Blogs />
+      <Contact />
 
       <script
         type="application/ld+json"

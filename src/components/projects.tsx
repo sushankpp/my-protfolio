@@ -8,6 +8,8 @@ export function Projects({
 }: {
   data?: typeof projectData;
 }) {
+  if (data.projects.length === 0) return null;
+
   return (
     <section className="" id="projects">
       <Container>

@@ -37,19 +37,25 @@ export function ProjectCard({ project }: { project: Project }) {
         <div className="flex items-start justify-between gap-3">
           <div>
             <h3 className="text-xl font-semibold text-foreground">{title}</h3>
-            <p className="mt-1 font-mono text-xs text-muted-foreground">{year}</p>
+            <p className="mt-1 font-mono text-xs text-muted-foreground">
+              {year}
+            </p>
           </div>
           <span
             className={cn(
               "shrink-0 rounded-full border px-3 py-0.5 font-mono text-xs",
-              statusStyle[status]
+              statusStyle[status],
             )}
           >
             {status}
           </span>
         </div>
 
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{description}</p>
+        {description && (
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            {description}
+          </p>
+        )}
 
         {tags.length > 0 && (
           <ul className="mt-4 flex flex-wrap gap-2">
@@ -64,25 +70,27 @@ export function ProjectCard({ project }: { project: Project }) {
           </ul>
         )}
 
-        <div className="mt-auto flex flex-wrap gap-2 pt-5">
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${title}: ${l.label}`}
-              className="inline-flex items-center gap-1.5 rounded-full border border-border px-3.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
-            >
-              {l.kind === "code" ? (
-                <FaGithub className="size-3.5" />
-              ) : (
-                <ExternalLink className="size-3.5" />
-              )}
-              {l.label}
-            </a>
-          ))}
-        </div>
+        {links.length > 0 && (
+          <div className="mt-auto flex flex-wrap gap-2 pt-5">
+            {links.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${title}: ${l.label}`}
+                className="inline-flex items-center gap-1.5 rounded-full border border-border px-3.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+              >
+                {l.kind === "code" ? (
+                  <FaGithub className="size-3.5" />
+                ) : (
+                  <ExternalLink className="size-3.5" />
+                )}
+                {l.label}
+              </a>
+            ))}
+          </div>
+        )}
       </div>
     </article>
   );

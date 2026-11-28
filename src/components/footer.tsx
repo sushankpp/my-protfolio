@@ -3,7 +3,7 @@ import { Container } from "@/components/ui/container";
 const links = [
   { label: "GitHub", href: "https://github.com/sushankpp", external: true },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/sushank-pandey-558546266", external: true },
-  { label: "Email", href: "mailto:sushankpandey233@gmail.com", external: false },
+  { label: "Email", href: "mailto:contact@sushankpandey.com.np", external: false },
 ];
 
 export async function Footer() {
